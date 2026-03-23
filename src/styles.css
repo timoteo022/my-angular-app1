@@ -1,0 +1,5 @@
+/* 📌 Google Fonts MUST come first before any other @import rules */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap');
+
+/* 📌 Tailwind comes AFTER the font import */
+@import "tailwindcss";

@@ -1,0 +1,108 @@
+<div class="w-full bg-black font-['Montserrat',sans-serif]">
+
+  <!-- ── SECTION 1: Find Out! with water bg ── -->
+  <!-- 📌 "relative" lets us layer water bg behind content -->
+  <div class="relative w-full">
+
+    <!-- WATER BACKGROUND -->
+    <!-- 📌 Positioned at top-[50%] so it only shows in the bottom half -->
+    <img
+      src="blackWaterBG.png"
+      alt="water background"
+      class="absolute top-[50%] left-0 w-full z-0"
+    />
+
+    <!-- CONTENT ON TOP OF WATER -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-16 pt-20 pb-40">
+
+      <!-- HEADING -->
+      <div class="mb-10">
+        <h2 class="text-[clamp(32px,5vw,64px)] font-black text-white leading-tight">
+          Find Out!
+        </h2>
+        <p class="text-[#aaa] text-[15px] mt-1">How Much Property You Can Loan</p>
+      </div>
+
+      <!-- DESKTOP: Single compiled image -->
+      <div class="hidden md:block">
+        <img src="ThirdPageCompiledPic.png" alt="Find Out Desktop" class="w-full object-contain" />
+      </div>
+
+      <!-- MOBILE: 4 disassembled images -->
+      <div class="flex flex-col gap-6 md:hidden">
+        <img src="Frame 34643.png" alt="46827 Total" class="w-full object-contain rounded-2xl" />
+        <img src="Frame 34631.png" alt="Villager Modern" class="w-full object-contain rounded-2xl" />
+        <img src="Frame 34642.png" alt="Property Form" class="w-full object-contain rounded-2xl" />
+        <img src="Frame 34627.png" alt="Monthly Graph" class="w-full object-contain rounded-2xl" />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: Stats - sits on plain black BELOW the water section ── -->
+  <!-- 
+    📌 This is completely separate from the water section above
+    "pt-20 pb-24" gives space above and below the stats
+  -->
+  <div class="w-full bg-black pt-20 pb-24 px-8 md:px-16">
+    <div class="max-w-7xl mx-auto flex flex-col items-center gap-14">
+
+      <!-- HEADING -->
+      <!-- 📌 "Most Easiest" uses the green highlight box same as page 1 -->
+      <div class="text-center">
+        <h3 class="text-[clamp(24px,4vw,48px)] font-black text-white leading-tight">
+          The
+          <span class="relative inline-block mx-2">
+            <span class="relative z-10 px-2 text-[#0D1117]">Most Easiest</span>
+            <span class="absolute inset-0 bg-[#D4FF5E] border-2 border-[#D4FF5E] rounded-lg z-0"></span>
+          </span>
+          way
+          <br />to Balance You Finance
+        </h3>
+      </div>
+
+      <!-- STATS ROW -->
+      <!-- 📌 3 circles side by side on desktop, stacked on mobile -->
+      <div class="flex flex-col md:flex-row items-center gap-10 md:gap-20">
+
+        <!-- STAT 1: 4x -->
+        <div class="flex flex-col items-center gap-4">
+          <!-- 📌 Large circle with border and number inside -->
+          <div class="w-36 h-36 rounded-full border-2 border-[#3B6FE8] bg-[#0D1117] flex items-center justify-center">
+            <span class="text-[36px] font-black text-white">4x</span>
+          </div>
+          <p class="text-white/70 text-[13px] text-center max-w-[120px] leading-tight">
+            Increase Your Financial Investment Rapid
+          </p>
+        </div>
+
+        <!-- STAT 2: -30% -->
+        <div class="flex flex-col items-center gap-4">
+          <div class="w-36 h-36 rounded-full border-2 border-[#3B6FE8] bg-[#0D1117] flex items-center justify-center">
+            <span class="text-[30px] font-black text-white">-30%</span>
+          </div>
+          <p class="text-white/70 text-[13px] text-center max-w-[120px] leading-tight">
+            Less Hassle
+          </p>
+        </div>
+
+        <!-- STAT 3: 1M+ with green star -->
+        <div class="flex flex-col items-center gap-4">
+          <!-- 📌 "relative" so the green star can float top-right -->
+          <div class="relative">
+            <div class="w-36 h-36 rounded-full border-2 border-[#3B6FE8] bg-[#0D1117] flex items-center justify-center">
+              <span class="text-[36px] font-black text-white">1M+</span>
+            </div>
+            <!-- 📌 Green star floats outside the top-right of the circle -->
+            <img src="greenstar.svg" alt="star" class="absolute -top-3 -right-3 w-7 h-7" />
+          </div>
+          <p class="text-white/70 text-[13px] text-center max-w-[120px] leading-tight">
+            Active Borrowers
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

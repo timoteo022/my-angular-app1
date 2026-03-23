@@ -1,0 +1,166 @@
+<!-- 
+  📌 This is the ROOT wrapper of the entire first page section.
+  - "relative" allows child elements to use absolute positioning inside it
+  - "w-full min-h-screen overflow-hidden" makes it fill the full browser window
+-->
+<div class="relative w-full min-h-screen overflow-hidden font-['Montserrat',sans-serif]">
+
+  <!-- 
+    📌 BACKGROUND IMAGE
+    - "absolute inset-0" stretches it to fill the entire parent
+    - "w-full h-full object-cover" makes the image cover the space without distorting
+    - "z-0" puts it behind everything else (z-index layering)
+  -->
+  <img
+    src="mask-group.png"
+    alt="background"
+    class="absolute inset-0 w-full h-full object-cover z-0"
+  />
+
+  <!-- 
+    📌 CONTENT LAYER - sits on top of the background image
+    - "relative z-10" lifts it above the background (z-0)
+    - "flex flex-col" stacks children vertically (nav on top, hero below)
+  -->
+  <div class="relative z-10 w-full min-h-screen flex flex-col">
+
+    <!-- ── NAVIGATION BAR ── -->
+    <!-- 
+      📌 "w-full px-16 py-7" = full width with horizontal and vertical padding
+      Tailwind spacing: px-16 = 4rem left+right, py-7 = 1.75rem top+bottom
+    -->
+    <nav class="w-full px-16 py-7">
+      <!-- 
+        📌 "flex justify-between items-center" = flexbox row that spaces children apart
+        "max-w-7xl mx-auto" = max width of 1280px, centered horizontally
+      -->
+      <div class="flex justify-between items-center max-w-7xl mx-auto w-full">
+
+        <!-- LOGO -->
+        <!-- 📌 "flex items-center gap-3" = row layout with 12px gap between logo img and text -->
+        <div class="flex items-center gap-3">
+          <img src="layer-2.png" alt="Logo" class="w-30 h-30 object-contain" />
+        </div>
+
+        <!-- NAV LINKS -->
+        <!-- 📌 "gap-12" = 3rem spacing between each nav link -->
+          <!-- 📌 "hover:opacity-60 transition-opacity cursor-pointer" = fade on hover -->
+          <div class="hidden md:flex gap-12 font-medium text-sm tracking-wide text-[#0D1117]">
+            <span class="cursor-pointer hover:opacity-60 transition-opacity">Plans</span>
+            <span class="cursor-pointer hover:opacity-60 transition-opacity">Members</span>
+            <span class="cursor-pointer hover:opacity-60 transition-opacity">About</span>
+          </div>
+
+        <!-- SIGN IN BUTTON -->
+        <!-- 
+          📌 "rounded-full" = fully pill-shaped button
+          "hover:scale-105 transition-transform" = grows slightly on hover
+          "text-[14px]" = custom size not in default Tailwind scale (use [] for custom values)
+        -->
+        <button class="bg-[#0D1117] text-white px-9 py-3.5 rounded-full font-semibold text-[14px] tracking-wide hover:scale-105 transition-transform cursor-pointer">
+          Sign In
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- ── HERO + PHONE SECTION ── -->
+    <!-- 
+      📌 "flex-1" makes this section grow to fill remaining vertical space after nav
+      "flex items-center" centers content vertically
+      "gap-10" adds space between left text and right phone mockup
+    -->
+    <div class="flex-1 flex flex-col md:flex-row items-center px-8 md:px-16 pb-16 max-w-7xl mx-auto w-full gap-10">
+
+      <!-- LEFT: HERO TEXT -->
+      <!-- 📌 "flex-1" makes left and right columns share space equally -->
+      <div class="flex-1 text-center md:text-left">
+
+        <!-- HEADING -->
+        <!-- 
+          📌 "text-[clamp(42px,6vw,82px)]" = responsive font size
+          clamp() means: min 42px, scales with viewport, max 82px
+          "font-black" = font-weight 900 (heaviest)
+          "leading-[1.1]" = tight line height
+        -->
+        <h1 class="text-[clamp(28px,8vw,52px)] md:text-[clamp(28px,4vw,52px)] font-black text-[#0D1117] leading-[1.1]">
+          Make Your <br />
+
+          <!-- 
+            📌 HIGHLIGHTED TEXT - "Financial Goals" with green rounded box behind it
+            "relative inline-block" lets us position the green bg absolutely inside it
+            "my-1.5" adds small vertical margin
+          -->
+          <span class="relative inline-block my-1.5">
+            <!-- 📌 "relative z-10" keeps text above the green background -->
+            <span class="relative z-10 pl-1 pr-3 py-1">Financial Goals</span>
+            <!-- 
+              📌 This is the green highlight box behind the text
+              "absolute inset-0" stretches it to match the parent span's size
+              "z-0" puts it behind the text
+            -->
+            <span class="absolute inset-0 bg-[#D4FF5E] border-2 border-[#0D1117] rounded-md z-0"></span>
+          </span>
+
+          <br />Come True.
+        </h1>
+
+        <!-- SUBTITLE -->
+        <!-- 📌 "leading-relaxed" = comfortable line spacing for readability -->
+        <p class="text-[15px] mt-7 text-[#444] leading-relaxed max-w-md">
+          We offer plans that make getting care easy and more<br />
+          affordable, so you dont have to jump through hoops.
+        </p>
+
+        <!-- GET STARTED BUTTON -->
+        <!-- 
+          📌 "inline-flex items-center gap-2.5" = puts text and arrow icon side by side
+          "shadow-[0_8px_24px_rgba(13,17,23,0.25)]" = custom drop shadow using Tailwind's arbitrary value syntax
+        -->
+        <button class="mt-9 w-full md:w-auto bg-[#0D1117] text-white px-9 py-4 rounded-full font-bold text-[15px] inline-flex items-center justify-center gap-2.5 hover:scale-105 transition-transform shadow-[0_8px_24px_rgba(13,17,23,0.25)] cursor-pointer">
+          Get Started
+          <!-- 📌 Small circular arrow badge inside the button -->
+          <span class="w-6 h-6 flex items-center justify-center text-[13px]">↗</span>
+        </button>
+
+      </div>
+
+      <!-- RIGHT: PHONE MOCKUP -->
+      <!-- 📌 "flex-1 flex justify-center items-center" = fills half the row and centers the phone -->
+      <!-- RIGHT: PHONE MOCKUP -->
+      <div class="flex-1 flex justify-center items-center w-full">
+        <img src="Group 27809.png" alt="Phone Mockup" class="w-full md:h-[600px] md:w-auto object-contain" />
+      </div>
+    </div>
+
+    <!-- ── FEATURES ROW ── -->
+    <!-- 📌 Three icon+label items at the bottom of the page -->
+        <!-- ── FEATURES ROW ── -->
+    <div class="w-full px-8 md:px-16 pb-16 max-w-7xl mx-auto">
+      <!-- 📌 "flex-col" on mobile, "flex-row" on desktop -->
+      <div class="flex flex-col md:flex-row md:justify-between items-center md:items-start gap-8 md:gap-0">
+
+        <!-- FEATURE 1: Secured Process -->
+        <!-- 📌 "items-start" aligns icon to the left edge of the text below it -->
+        <div class="flex flex-col items-center md:items-start gap-3">
+          <img src="Group 27803.svg" alt="Secured Process" class="w-14 h-14 object-contain" />
+          <span class="font-bold text-[15px] text-[#0D1117]">Secured Process</span>
+        </div>
+
+        <!-- FEATURE 2: 1 Minutes Application -->
+        <div class="flex flex-col items-center md:items-start gap-3">
+          <img src="Group 27804.svg" alt="1 Minutes Application" class="w-14 h-14 object-contain" />
+          <span class="font-bold text-[15px] text-[#0D1117]">1 Minutes Aplication</span>
+        </div>
+
+        <!-- FEATURE 3: No Payment Penalty -->
+        <div class="flex flex-col items-center md:items-start gap-3">
+          <img src="Group 27805.svg" alt="No Payment Penalty" class="w-14 h-14 object-contain" />
+          <span class="font-bold text-[15px] text-[#0D1117]">No Payment Penalty</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
